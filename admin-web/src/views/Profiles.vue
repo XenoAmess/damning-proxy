@@ -176,7 +176,7 @@ function extractDeviceId(customHeaders) {
 }
 
 function applyKimiPreset() {
-  let headers = {}
+  let headers
   try {
     headers = JSON.parse(form.value.customHeaders || '{}')
   } catch {
@@ -204,7 +204,7 @@ function handleProviderChange(val) {
 }
 
 function handleDeviceIdInput(val) {
-  let headers = {}
+  let headers
   try {
     headers = JSON.parse(form.value.customHeaders || '{}')
   } catch {
