@@ -9,9 +9,11 @@ permissions:
 
 jobs:
   dependabot:
+    # A maintainer can update a Dependabot PR. Only the bot's own events may trigger automatic approval.
     if: |
-      github.event.pull_request.user.login == 'dependabot[bot]' ||
-      github.event.pull_request.user.login == 'app/dependabot'
+      github.event.sender.login == 'dependabot[bot]' &&
+      (github.event.pull_request.user.login == 'dependabot[bot]' ||
+       github.event.pull_request.user.login == 'app/dependabot')
     runs-on: ubuntu-latest
     steps:
       - name: Dependabot metadata
